@@ -2,7 +2,6 @@
 
 SupportRelay is an AI-assisted customer-support email worker for Harbor & Pine. It reads Gmail threads, classifies customer requests, looks up approved answers in a Supabase knowledge base, and either replies or escalates the conversation for a person.
 
-> **Before starting the worker:** SupportRelay sends real email. It searches the inbox for messages without the `ai-processed` label; that can include older messages, not just new or unread ones. There is no dry-run mode or inbox age filter. Start with a dedicated test mailbox and review its inbox before running the poller.
 
 ## What it does
 

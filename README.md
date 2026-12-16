@@ -14,28 +14,6 @@ SupportRelay is an AI-assisted customer-support email worker for Harbor & Pine. 
 - Stores processing events, tickets, messages, and knowledge-base entries in Postgres.
 - Includes golden-email evaluations that exercise the decision path without connecting to Gmail or sending email.
 
-## Architecture
-
-```mermaid
-flowchart LR
-    Inbox["Gmail inbox"] --> Poller["Poller<br/>app/poller.py"]
-    Poller --> Guards["Message guards<br/>app/guards.py"]
-    Guards --> Pipeline["Email pipeline<br/>app/pipeline.py"]
-    Pipeline --> Classifier["Classifier<br/>Gemini"]
-    Classifier --> Agent["Reply agent<br/>Gemini + Pydantic AI"]
-    Agent -->|read sections| KB[("Supabase<br/>knowledge_base")]
-    Agent --> Rules["Decision rules<br/>Python"]
-    Rules --> Pipeline
-    Pipeline -->|reply + labels| Inbox
-    Pipeline -->|events, tickets,<br/>messages| DB[("Supabase<br/>Postgres")]
-
-    Files["knowledge_base/*.md"] --> Seed["Seeder<br/>scripts/seed_knowledge_base.py"]
-    Seed --> KB
-
-    Evals["Golden-email evals"] -->|calls decide() directly| Classifier
-    Evals -. "Supabase reads" .-> KB
-```
-
 ### Email flow
 
 1. The poller searches the inbox for messages without `ai-processed`.
